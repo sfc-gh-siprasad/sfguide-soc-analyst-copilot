@@ -25,7 +25,7 @@
     <section id="inbox" class="page" aria-labelledby="h-inbox">
       <div class="top">
         <div><h1 id="h-inbox">Alert inbox</h1><p class="sub">Open alerts ranked by context-aware priority · data as of <span data-asof></span></p></div>
-        <div class="switch" role="group" aria-label="Data mode"><span class="on">Sample</span><span class="off" title="Live mode runs the Streamlit app against Snowflake; see the README">Live</span></div>
+        <div class="switch" role="group" aria-label="Data mode"><span class="on">Sample</span><a class="off" href="https://github.com/sfc-gh-siprasad/sfguide-soc-analyst-copilot#live-mode" title="Live mode runs the Streamlit app against Snowflake: see the README">Live</a></div>
       </div>
       <span class="badge sample">Sample data</span>
       <div class="kpis" id="kpis"></div>
@@ -44,7 +44,7 @@
     <section id="investigate" class="page" hidden aria-labelledby="h-inv">
       <div class="top">
         <div><h1 id="h-inv">Investigate</h1><p class="sub">Everything an analyst gathers by hand, on one screen</p></div>
-        <div class="switch" role="group" aria-label="Data mode"><span class="on">Sample</span><span class="off">Live</span></div>
+        <div class="switch" role="group" aria-label="Data mode"><span class="on">Sample</span><a class="off" href="https://github.com/sfc-gh-siprasad/sfguide-soc-analyst-copilot#live-mode" title="Live mode runs the Streamlit app against Snowflake: see the README">Live</a></div>
       </div>
       <label class="lbl" for="pick">Alert</label><select id="pick"></select>
       <div class="kpis" id="inv-kpis"></div>
@@ -73,7 +73,7 @@
     <section id="ask" class="page" hidden aria-labelledby="h-ask">
       <div class="top">
         <div><h1 id="h-ask">Ask the SOC copilot</h1><p class="sub">Questions about alerts, detection rules, past incidents and runbooks</p></div>
-        <div class="switch" role="group" aria-label="Data mode"><span class="on">Sample</span><span class="off">Live</span></div>
+        <div class="switch" role="group" aria-label="Data mode"><span class="on">Sample</span><a class="off" href="https://github.com/sfc-gh-siprasad/sfguide-soc-analyst-copilot#live-mode" title="Live mode runs the Streamlit app against Snowflake: see the README">Live</a></div>
       </div>
       <span class="badge sample">Sample mode: scripted answers computed from the bundled data</span>
       <div class="card"><div class="chat" id="chat"></div>

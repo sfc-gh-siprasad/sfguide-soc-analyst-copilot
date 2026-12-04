@@ -51,7 +51,7 @@ Values are for the synthetic data at its reporting time, 1 November 2026 09:00.
 | KPI | Definition | Formula | Source | Screen | On the synthetic data |
 | --- | --- | --- | --- | --- | --- |
 | Open alerts | Alerts not yet closed | `SUM(is_open)` where `is_open = status <> 'Closed'` | `SOC_OPERATIONS.open_alerts` | Inbox | 220 |
-| High priority open | Open alerts at P1 or P2 | `SUM(is_high_priority_open)` (open and `priority_score >= 50`) | `SOC_OPERATIONS.high_priority_open_alerts` | Inbox | 27, of which 7 are P1 (stories 2, 3, 5) |
+| High priority open | Open alerts at P1 or P2 | `SUM(is_high_priority_open)` (open and `priority_score >= 50`) | `SOC_OPERATIONS.high_priority_open_alerts` | Inbox | 27, of which 7 are P1: story 2 (3 alerts), story 3 (1) and 3 background alerts. Story 5 is P2. |
 | Mean time to acknowledge, 7 days | Average minutes from alert to acknowledgement, alerts in the last 7 days | `AVG(minutes_to_ack)`; `minutes_to_ack = DATEDIFF('minute', alert_ts, acknowledged_ts)` | `SOC_OPERATIONS.mean_minutes_to_ack` | Inbox | 80 min, 4 min faster than the prior 7 days |
 | True-positive rate, 7 days | Share of closed alerts that were true positives | `SUM(is_true_positive) / SUM(is_closed)` | `SOC_OPERATIONS.true_positive_rate` | Inbox, chat | 23%, up 7 points |
 | Rule true-positive rate | The same, per detection rule | as above, by `rule_name` | `SOC_OPERATIONS` | Chat, Investigate | Developer-tools PowerShell rule: 2% of 277 closed (story 4) |

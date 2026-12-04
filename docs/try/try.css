@@ -108,3 +108,6 @@ textarea{width:100%;font:inherit;font-size:13px;padding:8px;border-radius:var(--
   h1{font-size:24px}
 }
 td.mono{white-space:nowrap}
+.switch a{padding:5px 12px;text-decoration:none}
+.switch a.off{color:var(--muted)}
+.switch a.off:hover,.switch a.off:focus-visible{color:var(--primary);text-decoration:underline}

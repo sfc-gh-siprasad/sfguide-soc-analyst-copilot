@@ -1,5 +1,6 @@
 """Shared state, the Sample / Live switch, and simulated-AI pacing."""
 
+import concurrent.futures
 import os
 import random
 import time
@@ -68,8 +69,11 @@ def header(title: str, caption: str = "") -> dict:
             try:
                 data = _live()
             except Exception as exc:
-                st.error(f"Could not read from Snowflake: {exc}. Showing Sample data.", icon=":material/error:")
-                live = False
+                # Don't silently swap in Sample data: say what failed and stop, so the reader knows.
+                st.error(f"Could not read from Snowflake: {exc}", icon=":material/error:",
+                         title="Live mode is unavailable")
+                st.caption("Check that sql/setup.sql ran and the connection can use SOC_DEMO_ROLE, or switch to Sample.")
+                st.stop()
     if data is None:
         data = _sample()
     e = data["enriched"]
@@ -77,14 +81,46 @@ def header(title: str, caption: str = "") -> dict:
             "runbooks": data["runbooks"]}
 
 
-def staged(steps: list) -> None:
-    """Simulated AI pacing for Sample mode: staged steps over 4-8 seconds."""
-    total = random.uniform(4, 8) * DELAY
-    with st.status("Working", expanded=True) as s:
-        for step in steps:
-            st.write(step)
-            time.sleep(total / len(steps))
-        s.update(label="Done", state="complete", expanded=False)
+def staged(steps: list, call=None) -> dict:
+    """Run an AI step behind the same staged progress in both modes.
+
+    Sample mode (call is None): show the steps over 4-8 seconds with jitter.
+    Live mode: run call() in a worker thread and advance the same steps until it returns,
+    then report the measured latency. Returns {"value", "error", "seconds"}.
+    """
+    start = time.monotonic()
+    future = None
+    if call is not None:
+        future = concurrent.futures.ThreadPoolExecutor(max_workers=1).submit(call)
+    per_step = random.uniform(4, 8) * DELAY / len(steps) if call is None else 3.0
+    with st.status(":shimmer[Working]", type="compact", expanded=True) as outer:
+        for i, step in enumerate(steps):
+            last = i == len(steps) - 1
+            with st.status(step, type="step") as s:
+                if future is None:
+                    time.sleep(per_step)
+                elif last:
+                    while not future.done():
+                        time.sleep(0.2)
+                else:
+                    # Advance on a schedule, but don't hold the last step if the call already finished.
+                    deadline = time.monotonic() + per_step
+                    while time.monotonic() < deadline and not future.done():
+                        time.sleep(0.2)
+                failed = future is not None and future.done() and future.exception() is not None
+                s.update(state="error" if failed and last else "complete")
+        seconds = time.monotonic() - start
+        value, error = None, None
+        if future is not None:
+            error = future.exception()
+            value = None if error else future.result()
+        if error:
+            outer.update(label=f"Cortex Agent call failed after {seconds:.1f} s", state="error", expanded=False)
+        elif future is not None:
+            outer.update(label=f"Cortex Agent responded in {seconds:.1f} s", state="complete", expanded=False)
+        else:
+            outer.update(label=f"Sample response in {seconds:.1f} s (simulated)", state="complete", expanded=False)
+    return {"value": value, "error": str(error) if error else None, "seconds": seconds}
 
 
 def mode_badge(live: bool, live_text: str):

@@ -15,9 +15,14 @@ st.session_state.setdefault(hist, [])
 
 
 def render(m):
+    if m.get("error"):
+        st.error(m["error"], icon=":material/error:", title=f"The Cortex Agent call failed after {m['seconds']:.1f} s")
+        return
     st.markdown(m["content"])
     if m.get("mocked"):
         st.badge("Sample AI response", icon=":material/info:", color="orange")
+    elif m.get("seconds") is not None:
+        st.badge(f"Cortex Agent · {m['seconds']:.1f} s", icon=":material/bolt:", color="green")
     if m.get("table") is not None and len(m["table"]):
         st.dataframe(m["table"], hide_index=True, alt="Result table for the answer above")
     if m.get("sources"):
@@ -50,16 +55,15 @@ if prompt:
     with st.chat_message("user", avatar=":material/person:"):
         st.markdown(prompt)
     with st.chat_message("assistant", avatar=common.ASSETS + "/icon.svg"):
+        steps = ["Planning with the Cortex Agent", "Querying the SOC_OPERATIONS semantic view with Cortex Analyst",
+                 "Searching past incidents and runbooks with Cortex Search", "Writing the answer"]
         if ctx["live"]:
-            with st.spinner("Cortex Agent is working"):
-                try:
-                    r = ds.ask_agent(prompt)
-                except Exception as exc:
-                    r = {"answer": f"The agent call failed: {exc}", "mocked": False}
+            run = common.staged(steps, call=lambda: ds.ask_agent(prompt))
+            r = {"error": run["error"]} if run["error"] else run["value"]
         else:
-            common.staged(["Planning with the Cortex Agent", "Querying the SOC_OPERATIONS semantic view with Cortex Analyst",
-                           "Searching past incidents and runbooks with Cortex Search", "Writing the answer"])
+            run = common.staged(steps)
             r = sample_chat.answer(prompt, ctx["enriched"], ctx["incidents"], ctx["runbooks"])
-        msg = {"role": "assistant", "content": r["answer"], **{k: r.get(k) for k in ("table", "sources", "sql", "mocked")}}
+        msg = {"role": "assistant", "content": r.get("answer", ""), "seconds": run["seconds"], "error": r.get("error"),
+               **{k: r.get(k) for k in ("table", "sources", "sql", "mocked")}}
         render(msg)
     st.session_state[hist].append(msg)

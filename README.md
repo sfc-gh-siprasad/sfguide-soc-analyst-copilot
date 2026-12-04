@@ -16,7 +16,7 @@ Helps SOC analysts triage alerts: a queue ranked by context-aware priority, simi
 | Investigate | Reviews enrichment, similar incidents and the runbook, drafts a triage note, and records a decision | Cortex Search (`SOC_KNOWLEDGE`), Cortex Agent (`SOC_ANALYST_AGENT`), `TRIAGE_DECISIONS` table |
 | Ask the SOC copilot | Asks about alerts, rules, incidents and runbooks | Cortex Agent with Cortex Analyst over the `SOC_OPERATIONS` semantic view and Cortex Search |
 
-The header has a **Sample / Live** switch. Sample runs on bundled synthetic data with no account; AI answers there are templated, take 4–8 seconds with staged steps, and are labelled **Sample AI response**. Live defaults on when a Snowflake connection is configured.
+The header has a **Sample / Live** switch. Sample runs on bundled synthetic data with no account; AI answers there are templated, take 4–8 seconds with staged steps, and are labelled **Sample AI response**. Live defaults on when a Snowflake connection is configured. In Live mode the same steps advance while the real agent call runs, and the result shows its measured latency. If a Live read or agent call fails, the app shows the error instead of falling back to Sample data. The hosted example's **Live** link opens [Live mode](#live-mode).
 
 ## Prerequisites
 
