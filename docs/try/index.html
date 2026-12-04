@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Try SOC Analyst Copilot | sample data</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="try.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <img src="wordmark.svg" width="220" height="40" alt="SOC Analyst Copilot">
+    <nav aria-label="Pages">
+      <button class="nav active" data-page="inbox">Alert inbox</button>
+      <button class="nav" data-page="investigate">Investigate</button>
+      <button class="nav" data-page="ask">Ask the SOC copilot</button>
+    </nav>
+    <p class="note">Hosted example on synthetic data. No Snowflake account needed. Illustrative logic, not production, security, or compliance advice. Not an official Snowflake product.</p>
+    <p class="note"><a href="../">About this example</a> · <a href="https://github.com/sfc-gh-siprasad/sfguide-soc-analyst-copilot">Code</a></p>
+  </aside>
+
+  <main>
+    <section id="inbox" class="page" aria-labelledby="h-inbox">
+      <div class="top">
+        <div><h1 id="h-inbox">Alert inbox</h1><p class="sub">Open alerts ranked by context-aware priority · data as of <span data-asof></span></p></div>
+        <div class="switch" role="group" aria-label="Data mode"><span class="on">Sample</span><span class="off" title="Live mode runs the Streamlit app against Snowflake; see the README">Live</span></div>
+      </div>
+      <span class="badge sample">Sample data</span>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid">
+        <div class="card"><h2>Alert volume by source</h2><div class="chart" id="chart-volume"></div><div class="legend" id="legend-volume"></div></div>
+        <div class="card"><h2>Open alerts by priority</h2><div class="chart" id="chart-priority"></div></div>
+      </div>
+      <div class="filters">
+        <fieldset><legend>Priority</legend><span id="f-pri"></span></fieldset>
+        <fieldset><legend>Source</legend><span id="f-src"></span></fieldset>
+        <div><label class="lbl" for="f-team">Owning team</label><select id="f-team"></select></div>
+      </div>
+      <div class="card"><h2>Triage queue</h2><div class="scroll tall"><table id="queue"></table></div><p class="sub" id="queue-note"></p></div>
+    </section>
+
+    <section id="investigate" class="page" hidden aria-labelledby="h-inv">
+      <div class="top">
+        <div><h1 id="h-inv">Investigate</h1><p class="sub">Everything an analyst gathers by hand, on one screen</p></div>
+        <div class="switch" role="group" aria-label="Data mode"><span class="on">Sample</span><span class="off">Live</span></div>
+      </div>
+      <label class="lbl" for="pick">Alert</label><select id="pick"></select>
+      <div class="kpis" id="inv-kpis"></div>
+      <p class="sub" id="inv-desc"></p>
+      <div class="grid even">
+        <div>
+          <div class="card"><h2>Enrichment</h2><span class="badge">In Snowflake: the ALERT_ENRICHED view</span><table class="facts" id="facts"></table></div>
+          <div class="card"><h2>Why this priority</h2><div class="chart" id="chart-why"></div></div>
+        </div>
+        <div>
+          <div class="card"><h2>Triage note</h2>
+            <button class="btn" id="draft">Draft triage note</button>
+            <ul class="steps" id="draft-steps" hidden></ul>
+            <div id="note" class="note"></div>
+            <p class="sub" id="note-hint">The copilot combines the enrichment, similar incidents and the runbook into a note you can edit.</p></div>
+          <div class="card"><h2>Similar past incidents</h2><span class="badge sample">Sample: keyword match</span><span class="badge">In Snowflake: Cortex Search</span><div id="similar"></div>
+            <details><summary id="rb-title"></summary><ol id="rb-steps"></ol></details></div>
+        </div>
+      </div>
+      <div class="card"><h2>Decide</h2>
+        <fieldset><legend>Action</legend><span id="actions"></span></fieldset>
+        <label class="lbl" for="analyst-note">Analyst note</label><textarea id="analyst-note" placeholder="Add what you checked and why"></textarea>
+        <p><button class="btn ghost" id="record">Record decision</button></p><div id="recorded"></div></div>
+    </section>
+
+    <section id="ask" class="page" hidden aria-labelledby="h-ask">
+      <div class="top">
+        <div><h1 id="h-ask">Ask the SOC copilot</h1><p class="sub">Questions about alerts, detection rules, past incidents and runbooks</p></div>
+        <div class="switch" role="group" aria-label="Data mode"><span class="on">Sample</span><span class="off">Live</span></div>
+      </div>
+      <span class="badge sample">Sample mode: scripted answers computed from the bundled data</span>
+      <div class="card"><div class="chat" id="chat"></div>
+        <p class="sub" id="suggest-label">Try one of these:</p><div id="suggest"></div>
+        <form class="ask" id="ask-form"><input id="ask-input" aria-label="Ask a question" placeholder="Ask about alerts, rules, incidents or runbooks"><button class="btn" type="submit">Ask</button></form></div>
+    </section>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="score.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

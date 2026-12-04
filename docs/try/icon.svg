@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 40" role="img" aria-label="SOC Analyst Copilot">
+  <path d="M18 3 L32 8 V19 C32 28 26 34 18 37 C10 34 4 28 4 19 V8 Z" fill="#2FD3A7"/>
+  <path d="M18 9 L27 12.5 V19.5 C27 25 23.5 29 18 31 Z" fill="#0F2430" opacity="0.55"/>
+  <circle cx="18" cy="19" r="3.2" fill="#0F2430"/>
+</svg>

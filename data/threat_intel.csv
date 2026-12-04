@@ -1,0 +1,42 @@
+indicator,indicator_type,threat_name,confidence,first_seen
+203.0.113.11,IP,Banking trojan C2,High,2026-06-09
+cdn2-sync.test,Domain,Ransomware staging,High,2026-06-16
+203.0.113.13,IP,Commodity loader C2,High,2026-06-18
+203.0.113.14,IP,Credential harvester,High,2026-09-12
+203.0.113.15,IP,Credential harvester,High,2026-07-31
+203.0.113.16,IP,Commodity loader C2,High,2026-06-05
+cdn7-sync.test,Domain,Banking trojan C2,High,2026-09-02
+203.0.113.18,IP,Commodity loader C2,High,2026-07-14
+203.0.113.19,IP,Commodity loader C2,High,2026-06-27
+203.0.113.20,IP,Ransomware staging,Medium,2026-07-06
+cdn11-sync.test,Domain,Phishing kit host,Medium,2026-07-06
+203.0.113.22,IP,Ransomware staging,Medium,2026-06-15
+cdn13-sync.test,Domain,Phishing kit host,Medium,2026-08-20
+203.0.113.24,IP,Commodity loader C2,High,2026-07-16
+cdn15-sync.test,Domain,Credential harvester,High,2026-06-26
+203.0.113.26,IP,Phishing kit host,Medium,2026-08-14
+cdn17-sync.test,Domain,Phishing kit host,High,2026-07-19
+cdn18-sync.test,Domain,Ransomware staging,High,2026-07-08
+cdn19-sync.test,Domain,Credential harvester,Medium,2026-09-16
+cdn20-sync.test,Domain,Credential harvester,High,2026-06-17
+203.0.113.31,IP,Commodity loader C2,High,2026-09-15
+cdn22-sync.test,Domain,Phishing kit host,High,2026-08-02
+203.0.113.33,IP,Ransomware staging,Medium,2026-06-26
+203.0.113.34,IP,Phishing kit host,Medium,2026-08-25
+203.0.113.35,IP,Phishing kit host,Medium,2026-09-19
+cdn26-sync.test,Domain,Commodity loader C2,High,2026-06-17
+203.0.113.37,IP,Ransomware staging,High,2026-06-15
+203.0.113.38,IP,Phishing kit host,Medium,2026-09-03
+cdn29-sync.test,Domain,Ransomware staging,Medium,2026-08-18
+cdn30-sync.test,Domain,Credential harvester,High,2026-09-16
+cdn31-sync.test,Domain,Credential harvester,High,2026-09-09
+203.0.113.42,IP,Banking trojan C2,High,2026-09-24
+203.0.113.43,IP,Commodity loader C2,High,2026-06-15
+cdn34-sync.test,Domain,Commodity loader C2,High,2026-06-08
+203.0.113.45,IP,Commodity loader C2,Medium,2026-09-20
+cdn36-sync.test,Domain,Ransomware staging,Medium,2026-08-27
+cdn37-sync.test,Domain,Credential harvester,Medium,2026-06-22
+203.0.113.48,IP,Phishing kit host,High,2026-08-20
+203.0.113.49,IP,Phishing kit host,Medium,2026-09-09
+cdn40-sync.test,Domain,Banking trojan C2,Medium,2026-08-30
+invoice-portal.test,Domain,Phishing kit host,High,2026-10-30

@@ -1,0 +1,255 @@
+vuln_id,asset_id,title,cvss_score,known_exploited,status
+V00001,A0001,Missing security patch for database engine,7.2,FALSE,Open
+V00002,A0001,Weak service account password policy,5.0,FALSE,Open
+V00003,A0002,SQL injection in reporting query,8.6,FALSE,Open
+V00004,A0003,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00005,A0003,Remote code execution in web framework,9.8,TRUE,Open
+V00006,A0004,Weak service account password policy,5.0,FALSE,Open
+V00007,A0005,Authentication bypass in VPN appliance,9.6,TRUE,Open
+V00008,A0006,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00009,A0007,SMB remote code execution,9.0,TRUE,Open
+V00010,A0007,Remote code execution in web framework,9.8,FALSE,Open
+V00011,A0007,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00012,A0008,Cross-site scripting in portal,6.1,FALSE,Open
+V00013,A0008,Deserialization flaw in message library,9.1,FALSE,Open
+V00014,A0008,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00015,A0009,SMB remote code execution,9.0,TRUE,Open
+V00016,A0010,Cross-site scripting in portal,6.1,FALSE,Open
+V00017,A0010,Authentication bypass in VPN appliance,9.6,TRUE,Open
+V00018,A0010,SMB remote code execution,9.0,FALSE,Open
+V00019,A0012,Outdated TLS configuration,5.3,FALSE,Open
+V00020,A0013,Cross-site scripting in portal,6.1,FALSE,Open
+V00021,A0017,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00022,A0017,SQL injection in reporting query,8.6,FALSE,Open
+V00023,A0017,Missing security patch for database engine,7.2,FALSE,Open
+V00024,A0018,Missing security patch for database engine,7.2,FALSE,Open
+V00025,A0018,SQL injection in reporting query,8.6,FALSE,Open
+V00026,A0018,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00027,A0019,Outdated TLS configuration,5.3,FALSE,Open
+V00028,A0019,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00029,A0020,Weak service account password policy,5.0,FALSE,Open
+V00030,A0021,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00031,A0023,Missing security patch for database engine,7.2,FALSE,Open
+V00032,A0023,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00033,A0023,Missing security patch for database engine,7.2,FALSE,Open
+V00034,A0024,Remote code execution in web framework,9.8,FALSE,Open
+V00035,A0024,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00036,A0024,SMB remote code execution,9.0,FALSE,Open
+V00037,A0025,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00038,A0026,Outdated TLS configuration,5.3,FALSE,Open
+V00039,A0027,Remote code execution in web framework,9.8,FALSE,Open
+V00040,A0027,Deserialization flaw in message library,9.1,TRUE,Open
+V00041,A0029,SMB remote code execution,9.0,FALSE,Open
+V00042,A0029,Outdated TLS configuration,5.3,FALSE,Open
+V00043,A0029,SMB remote code execution,9.0,TRUE,Open
+V00044,A0031,SQL injection in reporting query,8.6,FALSE,Open
+V00045,A0031,Cross-site scripting in portal,6.1,FALSE,Open
+V00046,A0031,Outdated TLS configuration,5.3,FALSE,Open
+V00047,A0032,Outdated TLS configuration,5.3,FALSE,Open
+V00048,A0036,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00049,A0036,Deserialization flaw in message library,9.1,FALSE,Open
+V00050,A0036,Deserialization flaw in message library,9.1,TRUE,Open
+V00051,A0037,Cross-site scripting in portal,6.1,FALSE,Open
+V00052,A0037,Outdated TLS configuration,5.3,FALSE,Open
+V00053,A0037,Outdated TLS configuration,5.3,FALSE,Open
+V00054,A0039,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00055,A0039,Deserialization flaw in message library,9.1,FALSE,Open
+V00056,A0041,Cross-site scripting in portal,6.1,FALSE,Open
+V00057,A0045,Remote code execution in web framework,9.8,FALSE,Open
+V00058,A0046,Cross-site scripting in portal,6.1,FALSE,Open
+V00059,A0046,Authentication bypass in VPN appliance,9.6,TRUE,Open
+V00060,A0048,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00061,A0048,Weak service account password policy,5.0,FALSE,Open
+V00062,A0049,Missing security patch for database engine,7.2,FALSE,Open
+V00063,A0049,Remote code execution in web framework,9.8,TRUE,Open
+V00064,A0049,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00065,A0050,SMB remote code execution,9.0,FALSE,Open
+V00066,A0050,SQL injection in reporting query,8.6,FALSE,Open
+V00067,A0050,Weak service account password policy,5.0,FALSE,Open
+V00068,A0051,SMB remote code execution,9.0,FALSE,Open
+V00069,A0051,Cross-site scripting in portal,6.1,FALSE,Open
+V00070,A0051,Cross-site scripting in portal,6.1,FALSE,Open
+V00071,A0053,Outdated TLS configuration,5.3,FALSE,Open
+V00072,A0053,Deserialization flaw in message library,9.1,FALSE,Open
+V00073,A0053,Outdated TLS configuration,5.3,FALSE,Open
+V00074,A0054,Deserialization flaw in message library,9.1,FALSE,Open
+V00075,A0054,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00076,A0056,Deserialization flaw in message library,9.1,TRUE,Open
+V00077,A0058,Deserialization flaw in message library,9.1,FALSE,Open
+V00078,A0058,Remote code execution in web framework,9.8,TRUE,Open
+V00079,A0058,SQL injection in reporting query,8.6,FALSE,Open
+V00080,A0059,SQL injection in reporting query,8.6,FALSE,Open
+V00081,A0059,Weak service account password policy,5.0,FALSE,Open
+V00082,A0059,Deserialization flaw in message library,9.1,FALSE,Open
+V00083,A0062,Cross-site scripting in portal,6.1,FALSE,Open
+V00084,A0062,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00085,A0062,Weak service account password policy,5.0,FALSE,Open
+V00086,A0063,Missing security patch for database engine,7.2,FALSE,Open
+V00087,A0064,Remote code execution in web framework,9.8,FALSE,Open
+V00088,A0064,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00089,A0064,Deserialization flaw in message library,9.1,FALSE,Open
+V00090,A0065,SQL injection in reporting query,8.6,FALSE,Open
+V00091,A0065,Weak service account password policy,5.0,FALSE,Open
+V00092,A0066,Outdated TLS configuration,5.3,FALSE,Open
+V00093,A0067,Remote code execution in web framework,9.8,FALSE,Open
+V00094,A0068,SMB remote code execution,9.0,FALSE,Open
+V00095,A0068,Cross-site scripting in portal,6.1,FALSE,Open
+V00096,A0069,SQL injection in reporting query,8.6,FALSE,Open
+V00097,A0069,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00098,A0071,Weak service account password policy,5.0,FALSE,Open
+V00099,A0073,Remote code execution in web framework,9.8,FALSE,Open
+V00100,A0074,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00101,A0074,Missing security patch for database engine,7.2,FALSE,Open
+V00102,A0075,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00103,A0075,Missing security patch for database engine,7.2,FALSE,Open
+V00104,A0076,Deserialization flaw in message library,9.1,FALSE,Open
+V00105,A0076,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00106,A0077,Remote code execution in web framework,9.8,TRUE,Open
+V00107,A0079,SMB remote code execution,9.0,FALSE,Open
+V00108,A0081,Weak service account password policy,5.0,FALSE,Open
+V00109,A0083,Outdated TLS configuration,5.3,FALSE,Open
+V00110,A0084,Weak service account password policy,5.0,FALSE,Open
+V00111,A0085,Cross-site scripting in portal,6.1,FALSE,Open
+V00112,A0085,Outdated TLS configuration,5.3,FALSE,Open
+V00113,A0088,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00114,A0089,SQL injection in reporting query,8.6,FALSE,Open
+V00115,A0091,Remote code execution in web framework,9.8,FALSE,Open
+V00116,A0091,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00117,A0091,Outdated TLS configuration,5.3,FALSE,Open
+V00118,A0092,Outdated TLS configuration,5.3,FALSE,Open
+V00119,A0092,Outdated TLS configuration,5.3,FALSE,Open
+V00120,A0092,Cross-site scripting in portal,6.1,FALSE,Open
+V00121,A0094,SMB remote code execution,9.0,TRUE,Open
+V00122,A0094,Authentication bypass in VPN appliance,9.6,TRUE,Open
+V00123,A0094,Outdated TLS configuration,5.3,FALSE,Open
+V00124,A0095,SQL injection in reporting query,8.6,FALSE,Open
+V00125,A0095,Authentication bypass in VPN appliance,9.6,TRUE,Open
+V00126,A0096,Cross-site scripting in portal,6.1,FALSE,Open
+V00127,A0096,Weak service account password policy,5.0,FALSE,Open
+V00128,A0099,SMB remote code execution,9.0,FALSE,Open
+V00129,A0100,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00130,A0100,Weak service account password policy,5.0,FALSE,Open
+V00131,A0102,SMB remote code execution,9.0,FALSE,Open
+V00132,A0104,Remote code execution in web framework,9.8,FALSE,Open
+V00133,A0104,Cross-site scripting in portal,6.1,FALSE,Open
+V00134,A0104,Weak service account password policy,5.0,FALSE,Open
+V00135,A0105,Remote code execution in web framework,9.8,FALSE,Open
+V00136,A0105,Missing security patch for database engine,7.2,FALSE,Open
+V00137,A0105,Outdated TLS configuration,5.3,FALSE,Open
+V00138,A0106,Missing security patch for database engine,7.2,FALSE,Open
+V00139,A0108,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00140,A0109,SQL injection in reporting query,8.6,FALSE,Open
+V00141,A0110,Cross-site scripting in portal,6.1,FALSE,Open
+V00142,A0113,Cross-site scripting in portal,6.1,FALSE,Open
+V00143,A0114,Deserialization flaw in message library,9.1,FALSE,Open
+V00144,A0116,SMB remote code execution,9.0,FALSE,Open
+V00145,A0116,SMB remote code execution,9.0,TRUE,Open
+V00146,A0117,Cross-site scripting in portal,6.1,FALSE,Open
+V00147,A0118,Missing security patch for database engine,7.2,FALSE,Open
+V00148,A0118,Weak service account password policy,5.0,FALSE,Open
+V00149,A0118,Cross-site scripting in portal,6.1,FALSE,Open
+V00150,A0119,SQL injection in reporting query,8.6,FALSE,Open
+V00151,A0119,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00152,A0120,Weak service account password policy,5.0,FALSE,Open
+V00153,A0122,Cross-site scripting in portal,6.1,FALSE,Open
+V00154,A0122,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00155,A0122,Remote code execution in web framework,9.8,TRUE,Open
+V00156,A0123,Remote code execution in web framework,9.8,FALSE,Open
+V00157,A0123,Missing security patch for database engine,7.2,FALSE,Open
+V00158,A0124,Weak service account password policy,5.0,FALSE,Open
+V00159,A0126,SQL injection in reporting query,8.6,FALSE,Open
+V00160,A0129,Weak service account password policy,5.0,FALSE,Open
+V00161,A0129,Missing security patch for database engine,7.2,FALSE,Open
+V00162,A0130,Deserialization flaw in message library,9.1,FALSE,Open
+V00163,A0130,SMB remote code execution,9.0,FALSE,Open
+V00164,A0130,Remote code execution in web framework,9.8,FALSE,Open
+V00165,A0131,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00166,A0135,Missing security patch for database engine,7.2,FALSE,Open
+V00167,A0135,Deserialization flaw in message library,9.1,FALSE,Open
+V00168,A0135,Missing security patch for database engine,7.2,FALSE,Open
+V00169,A0136,Remote code execution in web framework,9.8,FALSE,Open
+V00170,A0139,Deserialization flaw in message library,9.1,TRUE,Open
+V00171,A0139,Missing security patch for database engine,7.2,FALSE,Open
+V00172,A0143,Weak service account password policy,5.0,FALSE,Open
+V00173,A0143,Cross-site scripting in portal,6.1,FALSE,Open
+V00174,A0143,SMB remote code execution,9.0,FALSE,Open
+V00175,A0144,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00176,A0147,SMB remote code execution,9.0,TRUE,Open
+V00177,A0147,Cross-site scripting in portal,6.1,FALSE,Open
+V00178,A0148,Outdated TLS configuration,5.3,FALSE,Open
+V00179,A0148,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00180,A0148,Missing security patch for database engine,7.2,FALSE,Open
+V00181,A0149,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00182,A0149,Outdated TLS configuration,5.3,FALSE,Open
+V00183,A0149,SQL injection in reporting query,8.6,FALSE,Open
+V00184,A0151,Remote code execution in web framework,9.8,TRUE,Open
+V00185,A0151,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00186,A0152,Cross-site scripting in portal,6.1,FALSE,Open
+V00187,A0154,Outdated TLS configuration,5.3,FALSE,Open
+V00188,A0154,Deserialization flaw in message library,9.1,FALSE,Open
+V00189,A0154,SQL injection in reporting query,8.6,FALSE,Open
+V00190,A0155,Remote code execution in web framework,9.8,TRUE,Open
+V00191,A0157,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00192,A0158,Deserialization flaw in message library,9.1,FALSE,Open
+V00193,A0159,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00194,A0160,SQL injection in reporting query,8.6,FALSE,Open
+V00195,A0161,Cross-site scripting in portal,6.1,FALSE,Open
+V00196,A0162,SMB remote code execution,9.0,TRUE,Open
+V00197,A0162,SQL injection in reporting query,8.6,FALSE,Open
+V00198,A0162,Missing security patch for database engine,7.2,FALSE,Open
+V00199,A0165,Cross-site scripting in portal,6.1,FALSE,Open
+V00200,A0165,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00201,A0167,Outdated TLS configuration,5.3,FALSE,Open
+V00202,A0169,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00203,A0172,Outdated TLS configuration,5.3,FALSE,Open
+V00204,A0173,Authentication bypass in VPN appliance,9.6,TRUE,Open
+V00205,A0173,Weak service account password policy,5.0,FALSE,Open
+V00206,A0174,Remote code execution in web framework,9.8,FALSE,Open
+V00207,A0175,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00208,A0176,Missing security patch for database engine,7.2,FALSE,Open
+V00209,A0176,Weak service account password policy,5.0,FALSE,Open
+V00210,A0176,Deserialization flaw in message library,9.1,TRUE,Open
+V00211,A0177,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00212,A0177,SMB remote code execution,9.0,FALSE,Open
+V00213,A0177,Remote code execution in web framework,9.8,FALSE,Open
+V00214,A0178,SQL injection in reporting query,8.6,FALSE,Open
+V00215,A0179,Missing security patch for database engine,7.2,FALSE,Open
+V00216,A0179,Weak service account password policy,5.0,FALSE,Open
+V00217,A0179,Remote code execution in web framework,9.8,TRUE,Open
+V00218,A0180,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00219,A0180,Missing security patch for database engine,7.2,FALSE,Open
+V00220,A0181,Deserialization flaw in message library,9.1,FALSE,Open
+V00221,A0183,Deserialization flaw in message library,9.1,TRUE,Open
+V00222,A0183,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00223,A0183,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00224,A0184,Cross-site scripting in portal,6.1,FALSE,Open
+V00225,A0184,Weak service account password policy,5.0,FALSE,Open
+V00226,A0184,Cross-site scripting in portal,6.1,FALSE,Open
+V00227,A0186,SQL injection in reporting query,8.6,FALSE,Open
+V00228,A0189,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00229,A0189,SQL injection in reporting query,8.6,FALSE,Open
+V00230,A0189,Cross-site scripting in portal,6.1,FALSE,Open
+V00231,A0191,Cross-site scripting in portal,6.1,FALSE,Open
+V00232,A0192,Missing security patch for database engine,7.2,FALSE,Open
+V00233,A0192,Authentication bypass in VPN appliance,9.6,TRUE,Open
+V00234,A0194,Remote code execution in web framework,9.8,TRUE,Open
+V00235,A0194,Authentication bypass in VPN appliance,9.6,FALSE,Open
+V00236,A0195,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00237,A0195,SQL injection in reporting query,8.6,FALSE,Open
+V00238,A0195,Missing security patch for database engine,7.2,FALSE,Open
+V00239,A0197,Outdated TLS configuration,5.3,FALSE,Open
+V00240,A0198,Remote code execution in web framework,9.8,FALSE,Open
+V00241,A0200,Cross-site scripting in portal,6.1,FALSE,Open
+V00242,A0202,Weak service account password policy,5.0,FALSE,Open
+V00243,A0202,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00244,A0203,SMB remote code execution,9.0,TRUE,Open
+V00245,A0204,Outdated TLS configuration,5.3,FALSE,Open
+V00246,A0205,Cross-site scripting in portal,6.1,FALSE,Open
+V00247,A0206,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00248,A0206,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00249,A0206,SQL injection in reporting query,8.6,FALSE,Open
+V00250,A0207,Outdated TLS configuration,5.3,FALSE,Open
+V00251,A0208,Weak service account password policy,5.0,FALSE,Open
+V00252,A0208,Missing security patch for database engine,7.2,FALSE,Open
+V00253,A0208,Privilege escalation in OS kernel,7.8,FALSE,Open
+V00254,A0001,Authentication bypass in VPN appliance,9.6,TRUE,Open

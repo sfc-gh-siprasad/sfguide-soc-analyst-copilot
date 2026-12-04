@@ -1,0 +1,34 @@
+/* Landing page. Shares the app's "night shift" identity: ink hero, jade accent, warm priority scale. */
+:root{--bg:#F6F7F4;--panel:#FFFFFF;--fg:#13212B;--muted:#4F5F59;--border:#D3DBD4;--primary:#0E7C66;
+  --ink:#0F2430;--ink-fg:#E4ECE8;--jade:#2FD3A7;--p1:#C2410C;--warnbg:#FDF0DC;--warnfg:#7A4A00;
+  font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0C171E;--panel:#101E27;--fg:#E4ECE8;--muted:#9FB2AA;
+  --border:#24495A;--primary:#2FD3A7;--ink:#081118;--warnbg:#3A2A0C;--warnfg:#F7CF86}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);line-height:1.55;font-size:16px}
+a{color:var(--primary)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.hero{background:var(--ink);color:var(--ink-fg);padding:28px 0 36px}
+.hero a{color:var(--jade)}
+.hero img{width:200px;height:auto;display:block;margin-bottom:24px}
+.eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--jade);margin:0 0 8px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:0 0 14px;max-width:24ch}
+.lead{font-size:17px;max-width:72ch;color:#C9D6D0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.btn{display:inline-block;padding:10px 16px;border-radius:6px;font-weight:600;text-decoration:none;background:var(--jade);color:#08221A}
+.btn.ghost{background:transparent;border:1px solid var(--jade);color:var(--jade)}
+.disclaimer{font-size:13px;color:#A9BCB4;border-left:3px solid var(--jade);padding-left:10px;max-width:80ch}
+.facts-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;font-size:13px}
+.facts-row span{border:1px solid #24495A;border-radius:999px;padding:3px 10px;color:#C9D6D0}
+main{padding:28px 0 20px}
+h2{font-size:24px;margin:32px 0 10px}
+figure{margin:0 0 30px}
+figure img{width:100%;height:auto;border:1px solid var(--border);border-radius:8px;display:block}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.steps{padding-left:20px}
+.steps li{margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cards div{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:14px}
+.cards strong{display:block;margin-bottom:4px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;padding:18px 0 30px}
