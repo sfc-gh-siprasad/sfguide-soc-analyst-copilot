@@ -3,7 +3,10 @@
 --   Role       SOC_DEMO_ROLE   (least privilege for the example)
 --   Warehouse  SOC_DEMO_WH     (XSMALL, 60 second auto-suspend)
 --   Database   SOC_COPILOT     (schema DATA): tables, views, semantic view, Cortex Search service, Cortex Agent
--- Part A needs a role that can create roles, warehouses and databases (for example ACCOUNTADMIN).
+-- Part A runs as ACCOUNTADMIN (hard-coded below). To use another role that can create roles, warehouses
+-- and databases and grant them, change the USE ROLE line in Part A here and in sql/cleanup.sql.
+-- Re-running this script reloads the data and re-creates the search service and agent;
+-- decisions in TRIAGE_DECISIONS are kept.
 -- Synthetic data only. Illustrative logic, not production, security or compliance advice.
 
 -- ============ Part A: admin ============
@@ -12,17 +15,17 @@ CREATE ROLE IF NOT EXISTS SOC_DEMO_ROLE;
 CREATE WAREHOUSE IF NOT EXISTS SOC_DEMO_WH
   WAREHOUSE_SIZE = 'XSMALL' AUTO_SUSPEND = 60 AUTO_RESUME = TRUE INITIALLY_SUSPENDED = TRUE;
 CREATE DATABASE IF NOT EXISTS SOC_COPILOT;
-CREATE SCHEMA IF NOT EXISTS SOC_COPILOT.DATA;
 GRANT USAGE, OPERATE ON WAREHOUSE SOC_DEMO_WH TO ROLE SOC_DEMO_ROLE;
 GRANT OWNERSHIP ON DATABASE SOC_COPILOT TO ROLE SOC_DEMO_ROLE COPY CURRENT GRANTS;
-GRANT OWNERSHIP ON SCHEMA SOC_COPILOT.DATA TO ROLE SOC_DEMO_ROLE COPY CURRENT GRANTS;
 GRANT DATABASE ROLE SNOWFLAKE.CORTEX_USER TO ROLE SOC_DEMO_ROLE;   -- Cortex Analyst, Search and Agents
 SET me = (SELECT CURRENT_USER());
 GRANT ROLE SOC_DEMO_ROLE TO USER IDENTIFIER($me);
 
 -- ============ Part B: tables (demo role) ============
+-- The demo role owns the database, so it creates the schema. This keeps the script safe to re-run.
 USE ROLE SOC_DEMO_ROLE;
 USE WAREHOUSE SOC_DEMO_WH;
+CREATE SCHEMA IF NOT EXISTS SOC_COPILOT.DATA;
 USE SCHEMA SOC_COPILOT.DATA;
 
 CREATE OR REPLACE TABLE TEAMS (team_id STRING PRIMARY KEY, team_name STRING);
@@ -47,7 +50,8 @@ CREATE OR REPLACE TABLE INCIDENTS (
   incident_id STRING PRIMARY KEY, title STRING, category STRING, opened_date DATE, disposition STRING,
   summary STRING, resolution STRING);
 CREATE OR REPLACE TABLE RUNBOOKS (runbook_id STRING PRIMARY KEY, title STRING, category STRING, content STRING);
-CREATE OR REPLACE TABLE TRIAGE_DECISIONS (
+-- IF NOT EXISTS: re-running setup keeps decisions already recorded from the app.
+CREATE TABLE IF NOT EXISTS TRIAGE_DECISIONS (
   decision_id STRING DEFAULT UUID_STRING(), alert_id STRING, decided_at TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP(),
   action STRING COMMENT 'Escalate, Contain or Close as benign', note STRING, analyst STRING DEFAULT CURRENT_USER());
 

@@ -58,7 +58,9 @@ def _session():
     if not name:
         raise LiveUnavailable("Set SNOWFLAKE_CONNECTION_NAME to a connection in your Snowflake config.")
     try:
+        # qmark binding (?): Snowpark's Session.sql only supports ?, so one query text works on both paths.
         _CONN = snowflake.connector.connect(connection_name=name, role=ROLE, warehouse=WAREHOUSE, database=DB,
+                                            paramstyle="qmark",
                                             schema=SCHEMA, enable_server_session_keep_alive_auto_detection=False)
     except Exception as exc:
         raise LiveUnavailable(f"Could not connect with '{name}': {exc}") from exc
@@ -90,13 +92,13 @@ def search_incidents(text: str, k: int = 3) -> pd.DataFrame:
     """Similar past incidents from the SOC_KNOWLEDGE Cortex Search service."""
     body = json.dumps({"query": text, "columns": ["doc_id", "title", "category", "content"],
                        "filter": {"@eq": {"doc_type": "Past incident"}}, "limit": k})
-    df = query(f"SELECT SNOWFLAKE.CORTEX.SEARCH_PREVIEW('{DB}.{SCHEMA}.{SEARCH}', %s) AS r", [body])
+    df = query(f"SELECT SNOWFLAKE.CORTEX.SEARCH_PREVIEW('{DB}.{SCHEMA}.{SEARCH}', ?) AS r", [body])
     rows = json.loads(df.iloc[0]["r"]).get("results", [])
     return pd.DataFrame([{"incident_id": r["doc_id"], "title": r["title"], "content": r["content"]} for r in rows])
 
 
 def save_decision(alert_id: str, action: str, note: str) -> None:
-    query(f"INSERT INTO {DB}.{SCHEMA}.TRIAGE_DECISIONS (alert_id, action, note) VALUES (%s, %s, %s)",
+    query(f"INSERT INTO {DB}.{SCHEMA}.TRIAGE_DECISIONS (alert_id, action, note) VALUES (?, ?, ?)",
           [alert_id, action, note])
 
 

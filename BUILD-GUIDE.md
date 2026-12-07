@@ -40,7 +40,7 @@ flowchart LR
 | Cortex Analyst | Agent tool `soc_data` | Questions about alerts, rules, teams and response times |
 | Cortex Search | `SOC_KNOWLEDGE` | Similar past incidents (Investigate) and runbook questions |
 | Cortex Agents | `SOC_ANALYST_AGENT` | Triage notes and chat, choosing Analyst, Search or both |
-| Streamlit | `app/` | The analyst workflow, locally or as Streamlit in Snowflake |
+| Streamlit | `app/` | The analyst workflow, run locally against Sample data or Snowflake (Streamlit in Snowflake not yet tested) |
 
 **Governance.** Everything runs as `SOC_DEMO_ROLE`. It owns only the `SOC_COPILOT` database and can use only `SOC_DEMO_WH` and the `SNOWFLAKE.CORTEX_USER` database role. The agent can only reach the semantic view and the search service named in its specification. It cannot see the base tables any other way. The analyst records the decision; the agent only drafts.
 

@@ -23,7 +23,7 @@ The header has a **Sample / Live** switch. Sample runs on bundled synthetic data
 - **Sample mode:** Python 3 with `pip`.
 - **Live mode:**
   - A Snowflake account with Cortex Analyst, Cortex Search and Cortex Agents available in its region, or through cross-region inference.
-  - A role that can create a role, a warehouse and a database (for example `ACCOUNTADMIN`) for Part A of `sql/setup.sql`. Everything after that runs as the least-privilege role `SOC_DEMO_ROLE`.
+  - `ACCOUNTADMIN` for Part A of `sql/setup.sql`. It is hard-coded in `sql/setup.sql` and `sql/cleanup.sql`. To use another role that can create and grant a role, a warehouse and a database, change the `USE ROLE` line in Part A of both files. Everything after Part A runs as the least-privilege role `SOC_DEMO_ROLE`.
   - A Snowflake connection configured for the Snowflake connector or CLI.
 
 ## Quick start (Sample mode, no Snowflake account)
@@ -41,6 +41,7 @@ streamlit run app/streamlit_app.py
 ## Live mode
 
 1. Run `sql/setup.sql` top to bottom in a worksheet or with `snow sql -f sql/setup.sql`. No find-and-replace is needed.
+   It is safe to re-run: it reloads the data and re-creates the search service and agent, and it keeps the decisions already recorded in `TRIAGE_DECISIONS`.
 2. `pip install "snowflake-connector-python[pandas]" requests`
 3. Start the app:
 
@@ -48,7 +49,8 @@ streamlit run app/streamlit_app.py
    SNOWFLAKE_CONNECTION_NAME=<your_connection> streamlit run app/streamlit_app.py
    ```
 
-   It opens in Live mode. To run inside Snowflake, create a Streamlit in Snowflake app from `app/` with the `SOC_DEMO_WH` warehouse and the `SOC_DEMO_ROLE` role.
+   It opens in Live mode.
+4. Optional, not yet tested: to run inside Snowflake, create a Streamlit in Snowflake app from `app/` with the `SOC_DEMO_WH` warehouse and the `SOC_DEMO_ROLE` role. The app's SQL uses `?` bind variables, which is what Snowpark's `Session.sql` supports, and its alert reads, Cortex Search lookups and decision writes were checked through a Snowpark session from a laptop. Inside Snowflake the agent is called through Snowflake's internal REST helper, which exists only there; that call and the deployed runtime have not been tested.
 
 ## Objects created
 
